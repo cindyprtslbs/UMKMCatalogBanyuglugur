@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ece6db;
+  --foreground: #1a2e1e;
+  --primary: #2d6a4f;
+  --primary-foreground: #ffffff;
+  --secondary: #52b788;
+  --secondary-foreground: #1a2e1e;
+  --accent: #e38b63;
+  --accent-foreground: #1a2e1e;
+  --muted: #e8e0d5;
+  --muted-foreground: #6b7c6e;
+  --card: #ffffff;
+  --card-foreground: #1a2e1e;
+  --border: #d4c9b8;
+  --input: #e8e0d5;
+  --ring: #2d6a4f;
+  --radius: 12px;
+  --font-sans: var(--font-plus-jakarta-sans), sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 40%, #40916c 70%, #52b788 100%);
+  }
+
+  .card-hover {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(45, 106, 79, 0.15);
+  }
+
+  .category-pill {
+    transition: all 150ms ease;
+  }
+
+  .modal-overlay {
+    animation: fadeIn 150ms ease forwards;
+  }
+
+  .modal-content {
+    animation: scaleIn 180ms ease forwards;
+  }
+
+  .whatsapp-btn {
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    transition: all 150ms ease;
+  }
+
+  .whatsapp-btn:hover {
+    background: linear-gradient(135deg, #1db954 0%, #0d7065 100%);
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+  }
+
+  .whatsapp-btn:active {
+    transform: scale(0.98);
+  }
+
+  .badge-makanan {
+    background-color: #fff3e0;
+    color: #e65100;
+    border: 1px solid #ffcc80;
+  }
+
+  .badge-kerajinan {
+    background-color: #f3e5f5;
+    color: #6a1b9a;
+    border: 1px solid #ce93d8;
+  }
+
+  .badge-pertanian {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    border: 1px solid #a5d6a7;
+  }
+
+  .badge-jasa {
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    border: 1px solid #90caf9;
+  }
+
+  .skeleton-pulse {
+    animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    background: linear-gradient(90deg, #e8e0d5 25%, #f0ead8 50%, #e8e0d5 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  .leaf-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.93) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-slide-up {
+    animation: slideUp 400ms ease forwards;
+  }
+
+  /* ===== Animasi tambahan untuk halaman direktori ===== */
+
+  @keyframes float {
+    0%, 100% { transform: translate(30%, -30%) translateY(0px) scale(1); }
+    50% { transform: translate(30%, -30%) translateY(-18px) scale(1.05); }
+  }
+
+  @keyframes floatReverse {
+    0%, 100% { transform: translate(-30%, 30%) translateY(0px) scale(1); }
+    50% { transform: translate(-30%, 30%) translateY(14px) scale(1.08); }
+  }
+
+  .animate-float-blob-1 {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .animate-float-blob-2 {
+    animation: floatReverse 8s ease-in-out infinite;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 700ms ease forwards;
+  }
+
+  .fade-in-up-d1 { animation-delay: 120ms; }
+  .fade-in-up-d2 { animation-delay: 240ms; }
+  .fade-in-up-d3 { animation-delay: 360ms; }
+  .fade-in-up-d4 { animation-delay: 480ms; }
+
+  /* Reveal saat elemen masuk viewport (dikontrol lewat IntersectionObserver di komponen) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 550ms ease, transform 550ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(244, 162, 97, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0); }
+  }
+
+  .animate-pulse-ring {
+    animation: pulseRing 2.2s ease-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float-blob-1,
+    .animate-float-blob-2,
+    .fade-in-up,
+    .reveal,
+    .animate-pulse-ring,
+    .animate-slide-up {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* Panel daftar UMKM dengan scroll sendiri (terpisah dari scroll halaman) */
+  .umkm-scroll-panel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .umkm-scroll-panel::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .umkm-scroll-panel::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .umkm-scroll-panel::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: 999px;
+  }
+
+  .umkm-scroll-panel::-webkit-scrollbar-thumb:hover {
+    background-color: var(--muted-foreground);
+  }
+}

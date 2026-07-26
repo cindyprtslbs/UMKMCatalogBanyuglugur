@@ -11,14 +11,42 @@ interface HeroSectionProps {
 export default function HeroSection({ totalUMKM, totalOwners, totalCategories }: HeroSectionProps) {
   return (
     <section className="hero-gradient leaf-pattern relative overflow-hidden">
+      {/* Blob utama (sudah ada sebelumnya) */}
       <div
-        className="animate-float-blob-1 absolute top-0 right-0 w-64 h-64 rounded-full opacity-10 pointer-events-none"
+        className="animate-float-blob-1 absolute top-0 right-0 w-80 h-80 rounded-full opacity-40 pointer-events-none"
         style={{ background: 'radial-gradient(circle, #52b788, transparent 70%)' }}
       />
       <div
-        className="animate-float-blob-2 absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-10 pointer-events-none"
+        className="animate-float-blob-2 absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-40 pointer-events-none"
         style={{ background: 'radial-gradient(circle, #f4a261, transparent 70%)' }}
       />
+
+      {/* Lingkaran tambahan untuk efek lebih hidup */}
+      <div
+        className="animate-float-blob-3 absolute top-1/3 left-1/4 w-40 h-40 rounded-full opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #ffffff, transparent 70%)' }}
+      />
+      <div
+        className="animate-drift-circle absolute top-10 left-1/2 w-32 h-32 rounded-full opacity-35 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #e38b63, transparent 70%)' }}
+      />
+      <div
+        className="animate-drift-circle absolute bottom-8 right-1/4 w-24 h-24 rounded-full opacity-40 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #52b788, transparent 70%)', animationDelay: '2.5s' }}
+      />
+      <div
+        className="animate-float-blob-1 absolute -bottom-4 right-1/3 w-56 h-56 rounded-full opacity-20 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #ffffff, transparent 70%)', animationDelay: '1.5s' }}
+      />
+      <div
+        className="animate-spin-orbit absolute top-1/2 right-10 w-20 h-20 rounded-full opacity-45 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #f4a261, transparent 70%)' }}
+      />
+      <div
+        className="animate-drift-circle absolute top-1/4 right-1/2 w-28 h-28 rounded-full opacity-30 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, #ffffff, transparent 70%)', animationDelay: '4s' }}
+      />
+
       <div className="relative max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
           <a
